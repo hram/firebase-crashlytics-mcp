@@ -4,6 +4,15 @@
 
 A standalone stdio MCP server for Firebase Crashlytics issue investigations. It supports ranked reports, Firebase Console links, crash events and developer notes.
 
+## How it compares with the official Firebase MCP
+
+- **Investigate a Console link in one call.** `firebase_get_crash_issue_from_url` opens the issue and uses `sessionEventKey`, when present, to look for the specific event referenced by the link.
+- **Follow up on a ranked report.** After asking for the top issues, ask the agent to investigate issue #1. The server uses the saved ranking until a new report replaces it. Responses are saved locally for later review.
+- **Check access during setup.** `crashlytics_setup` provides instructions before sign-in. Its optional read check reports whether the configured identity has access without including crash data.
+- **Reuse existing meta-agent workflows.** The server preserves the existing tool names for issue, event, ranking and note operations.
+
+The official Firebase MCP covers issues, events, reports and notes. It also supports updating issue status, deleting notes and signing in through the Firebase CLI. Choose it if those features matter more than the investigation workflows above. [Official Crashlytics MCP reference](https://firebase.google.com/docs/crashlytics/ai-assistance-mcp) · [Firebase MCP authentication](https://firebase.google.com/docs/ai-assistance/mcp-server)
+
 ## Setup
 
 1. Install Node.js 22+, clone this repository, and run `npm ci`.
