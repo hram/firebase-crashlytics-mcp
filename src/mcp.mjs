@@ -70,7 +70,7 @@ register('crashlytics_setup',
         'Для чтения запросите Firebase Crashlytics Viewer или эквивалентные права на нужный проект. Для разрешения имён приложений может также потребоваться доступ к их метаданным.',
         'Для запуска под сервисной учётной записью задайте FIREBASE_CRASHLYTICS_SERVICE_ACCOUNT_FILE или GOOGLE_APPLICATION_CREDENTIALS. Альтернатива — короткоживущий OAuth access token в FIREBASE_CRASHLYTICS_TOKEN. Храните эти данные в защищённом окружении процесса.',
         'При желании задайте FIREBASE_CRASHLYTICS_PROJECT_ID и FIREBASE_CRASHLYTICS_APP_ID для диагностики и откройте новую MCP-сессию.',
-        'Вызовите crashlytics_setup с check_access=true и обоими ID либо укажите их в настройках. Проверка делает один запрос событий и не выводит данные сбоя.',
+        'Вызовите crashlytics_setup с check_access=true и обоими ID либо укажите их в настройках. Проверка запрашивает сводку по сбоям и возвращает только статус доступа.',
       ],
       troubleshooting: [
         'При ошибке конфигурации проверьте, что процесс MCP получил переменную авторизации и может прочитать файл.',
@@ -92,7 +92,7 @@ register('crashlytics_setup',
         guidance.access = { status: 'invalid_target', message: 'Укажите одновременно project_id и app_id.' };
       } else {
         try {
-          await api.listCrashEvents(...target, { pageSize: 1, readMask: 'name' });
+          await api.listTopCrashIssues(...target, { limit: 1, days: 7 });
           guidance.access = { status: 'ok' };
         } catch (error) {
           guidance.access = { status: 'error', code: error.code || 'operation_failed' };
