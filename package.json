@@ -1,0 +1,16 @@
+{
+  "name": "firebase-crashlytics-mcp",
+  "version": "0.1.0",
+  "description": "Standalone Firebase Crashlytics MCP with guided setup and ranked issue investigations",
+  "main": "./src/crashlytics.cjs",
+  "bin": { "firebase-crashlytics-mcp": "./src/mcp.mjs" },
+  "files": ["src", "README.md", "README.ru.md", "LICENSE"],
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node src/mcp.mjs", "test": "node --test" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "^4.0.0"
+  },
+  "license": "ISC",
+  "repository": "github:hram/firebase-crashlytics-mcp"
+}
